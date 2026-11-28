@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="de" data-dir="werkbank" data-mode="light">
+<head>
+<meta charset="utf-8">
+<title>Local Coder – Design-Vorschau</title>
+<style>
+/* ---------- three directions x light/dark, all via variables ---------- */
+:root{--radius:12px;--ui:"Lato","Noto Sans",system-ui,sans-serif;--code:"JetBrainsMono Nerd Font","JetBrains Mono","Fira Code",monospace;--head:var(--ui)}
+[data-dir=werkbank]{--head:"DejaVu Serif","Noto Serif",Georgia,serif;--radius:10px}
+[data-dir=werkbank][data-mode=light]{--bg:#f6f1e9;--panel:#fbf8f3;--raised:#ffffff;--line:#e6ddd0;--text:#2b2620;--muted:#857a6c;--accent:#c4613b;--accent-soft:#f5e0d5;--add:#e3f0dc;--add-bar:#5f9a4a;--del:#f6dfdb;--del-bar:#c4513b;--code-bg:#fffdf9;--k:#a33f72;--s:#5f7d2c;--n:#b26a1d;--c:#a39a8c;--f:#2f6f9b}
+[data-dir=werkbank][data-mode=dark]{--bg:#1c1916;--panel:#23201c;--raised:#2b2722;--line:#3a342d;--text:#ede6dc;--muted:#a39886;--accent:#e08a62;--accent-soft:#4a3226;--add:#2a3a24;--add-bar:#86c06a;--del:#47292a;--del-bar:#e07a62;--code-bg:#201d19;--k:#e58bb8;--s:#b5d27a;--n:#eab070;--c:#7d7365;--f:#8cc3ea}
+[data-dir=ruhig][data-mode=light]{--bg:#f4f5f3;--panel:#fafbf9;--raised:#ffffff;--line:#e2e5e0;--text:#22262a;--muted:#79807c;--accent:#3f8a6e;--accent-soft:#dcefe6;--add:#e1f2e8;--add-bar:#3f8a6e;--del:#f7e1e1;--del-bar:#c25656;--code-bg:#ffffff;--k:#7c4dbd;--s:#3a7f4f;--n:#b5651d;--c:#9aa19c;--f:#2c6fb5}
+[data-dir=ruhig][data-mode=dark]{--bg:#16191a;--panel:#1c2021;--raised:#232829;--line:#30373a;--text:#e3e7e5;--muted:#8e9895;--accent:#6cc4a1;--accent-soft:#213a31;--add:#1f3329;--add-bar:#6cc4a1;--del:#3d2425;--del-bar:#e07d7d;--code-bg:#191d1e;--k:#c4a3f5;--s:#8fd19e;--n:#f0b072;--c:#66706d;--f:#7fb6f0}
+[data-dir=freundlich]{--radius:16px}
+[data-dir=freundlich][data-mode=light]{--bg:#eef1fb;--panel:#f7f8fe;--raised:#ffffff;--line:#dfe3f4;--text:#1f2340;--muted:#6f7598;--accent:#5b6cf0;--accent-soft:#e2e6ff;--add:#def5ea;--add-bar:#2fa36b;--del:#fde3e6;--del-bar:#e0566b;--code-bg:#ffffff;--k:#c2489b;--s:#2f8f5b;--n:#d0731f;--c:#a2a7c4;--f:#3b6fe0}
+[data-dir=freundlich][data-mode=dark]{--bg:#171a2b;--panel:#1d2136;--raised:#252a44;--line:#323858;--text:#e8eaff;--muted:#9aa0c8;--accent:#8c98ff;--accent-soft:#2e3463;--add:#1c3a30;--add-bar:#5fd49a;--del:#45253a;--del-bar:#ff8096;--code-bg:#1a1e32;--k:#f08ccc;--s:#7fdca6;--n:#ffb46e;--c:#646a92;--f:#8fb3ff}
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--ui);font-size:14px;color:var(--text);background:var(--bg);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--head);font-weight:600;margin:0}
+
+/* picker bar (only for this preview) */
+.picker{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9;display:flex;gap:6px;align-items:center;padding:6px;background:#111;color:#eee;border-radius:999px;box-shadow:0 8px 30px #0006;font-size:13px}
+.picker button{background:transparent;border:0;padding:7px 14px;border-radius:999px;color:#bbb}
+.picker button.on{background:#fff;color:#111}
+.picker .sep{width:1px;height:20px;background:#444;margin:0 4px}
+
+/* app frame */
+.app{display:grid;grid-template-rows:52px 1fr 30px;height:100vh}
+.top{display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-size:16px;font-weight:600}
+.logo{width:26px;height:26px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:14px}
+.crumb{color:var(--muted);font-size:13px}
+.cmd{flex:1;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line);background:var(--raised);border-radius:999px;color:var(--muted)}
+.cmd kbd{margin-left:auto}
+kbd{font-family:var(--ui);font-size:11px;padding:2px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--panel);color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--text);font-size:12.5px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--add-bar)}
+.iconbtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--raised);display:grid;place-items:center}
+.views{display:flex;gap:2px;padding:3px;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+.views button{border:0;background:transparent;padding:5px 12px;border-radius:8px;color:var(--muted)}
+.views button.on{background:var(--raised);color:var(--text);box-shadow:0 1px 3px #0002}
+
+.main{display:grid;grid-template-columns:250px 1fr 380px;min-height:0}
+.side{background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:14px 10px}
+.side h3{font-family:var(--ui);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:6px 8px 8px;font-weight:700}
+.file{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;color:var(--text);font-size:13.5px;white-space:nowrap}
+.file:hover{background:var(--raised)}
+.file small{margin-left:auto;color:var(--muted);font-size:11.5px}
+.file.ai{background:var(--accent-soft)}
+.file.ai .badge{margin-left:auto;font-size:11px;color:var(--accent);font-weight:700;display:flex;align-items:center;gap:5px}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:p 1.2s infinite}
+@keyframes p{50%{opacity:.25}}
+.ind{padding-left:24px}
+.ico{width:16px;text-align:center;color:var(--muted);font-size:12px}
+
+/* editor */
+.center{display:grid;grid-template-rows:auto 1fr 190px;min-width:0;min-height:0}
+.tabs{display:flex;gap:4px;padding:8px 10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.tab{padding:8px 14px;border-radius:10px 10px 0 0;color:var(--muted);font-size:13px;display:flex;gap:8px;align-items:center}
+.tab.on{background:var(--code-bg);color:var(--text);border:1px solid var(--line);border-bottom-color:var(--code-bg);margin-bottom:-1px}
+.editor{background:var(--code-bg);overflow:auto;position:relative;font-family:var(--code);font-size:13.5px;line-height:1.7}
+.aibar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:9px 16px;background:var(--accent-soft);border-bottom:1px solid var(--line);font-family:var(--ui);font-size:13px}
+.aibar .grow{flex:1}
+.btn{white-space:nowrap;border:1px solid var(--line);background:var(--raised);padding:6px 12px;border-radius:9px;font-size:12.5px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost{background:transparent}
+.ln{display:flex}
+.ln .no{width:52px;padding-right:14px;text-align:right;color:var(--c);user-select:none;flex:none}
+.ln .tx{white-space:pre;padding-right:20px}
+.ln.add{background:var(--add);box-shadow:inset 3px 0 var(--add-bar)}
+.ln.del{background:var(--del);box-shadow:inset 3px 0 var(--del-bar)}
+.ln.del .tx{opacity:.75;text-decoration:line-through;text-decoration-color:var(--del-bar)}
+.ln.cur .tx::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--accent);vertical-align:-3px;margin-left:1px;animation:p 1s infinite}
+.hunk{display:flex;gap:6px;padding:4px 0 4px 66px;font-family:var(--ui)}
+.hunk .btn{padding:3px 10px;font-size:12px}
+.k{color:var(--k)}.s{color:var(--s)}.n{color:var(--n)}.c{color:var(--c);font-style:italic}.f{color:var(--f)}
+
+/* bottom */
+.bottom{border-top:1px solid var(--line);background:var(--panel);display:grid;grid-template-rows:auto 1fr;min-height:0}
+.btabs{display:flex;gap:4px;padding:6px 10px;border-bottom:1px solid var(--line)}
+.btabs button{border:0;background:transparent;padding:5px 10px;border-radius:8px;color:var(--muted);font-size:13px}
+.btabs button.on{background:var(--raised);color:var(--text)}
+.count{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--del-bar);color:#fff;font-size:11px;margin-left:4px}
+.problems{padding:8px 14px;overflow:auto;font-size:13px}
+.prob{display:flex;gap:10px;padding:7px 8px;border-radius:8px;align-items:center}
+.prob:hover{background:var(--raised)}
+.prob .where{color:var(--muted);font-family:var(--code);font-size:12px}
+.prob .fix{margin-left:auto}
+
+/* AI panel */
+.aipanel{background:var(--panel);border-left:1px solid var(--line);display:grid;grid-template-rows:auto 1fr auto;min-height:0}
+.aihead{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--add-bar));display:grid;place-items:center;color:#fff;font-weight:700;font-family:var(--head)}
+.aihead .who b{display:block;font-size:14px}.aihead .who span{color:var(--muted);font-size:12px}
+.seg{margin-left:auto;display:flex;padding:3px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.seg button{border:0;background:transparent;padding:4px 10px;border-radius:7px;color:var(--muted);font-size:12.5px}
+.seg button.on{background:var(--raised);color:var(--text);box-shadow:0 1px 3px #0002}
+.conv{overflow:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.me{align-self:flex-end;max-width:88%;background:var(--accent);color:#fff;padding:10px 14px;border-radius:16px 16px 4px 16px;line-height:1.5}
+.bot{display:flex;gap:10px;align-items:flex-start}
+.bot .avatar{width:26px;height:26px;font-size:12px;flex:none}
+.bubble{background:var(--raised);border:1px solid var(--line);padding:10px 14px;border-radius:4px 16px 16px 16px;line-height:1.55}
+.card{background:var(--raised);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.card h4{margin:0 0 8px;font-size:13px;display:flex;align-items:center;gap:8px}
+.card h4 .muted{margin-left:auto}
+.muted{color:var(--muted);font-weight:400;font-size:12px}
+.step{display:flex;gap:10px;align-items:center;padding:4px 0;font-size:13px}
+.chk{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;flex:none}
+.chk.done{background:var(--add-bar);color:#fff}
+.chk.now{border:2px solid var(--accent);position:relative}
+.chk.now::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);animation:p 1s infinite}
+.chk.todo{border:2px solid var(--line)}
+.step.todo{color:var(--muted)}
+.bar{height:5px;border-radius:3px;background:var(--bg);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:58%;background:var(--accent);border-radius:3px}
+.chg{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;border-top:1px dashed var(--line)}
+.chg:first-of-type{border-top:0}
+.plus{color:var(--add-bar);font-family:var(--code);font-size:12px}.minus{color:var(--del-bar);font-family:var(--code);font-size:12px}
+.chg .acts{margin-left:auto;display:flex;gap:4px}
+.mini{border:1px solid var(--line);background:transparent;border-radius:7px;width:26px;height:24px;font-size:12px}
+.mini.ok{color:var(--add-bar)}.mini.no{color:var(--del-bar)}
+.cmdcard{font-family:var(--code);font-size:12px;background:var(--bg);border-radius:8px;padding:8px 10px;margin:6px 0 10px;border:1px solid var(--line)}
+.compose{padding:12px 14px 14px;border-top:1px solid var(--line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:var(--raised);border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--text)}
+.box{border:1px solid var(--line);background:var(--raised);border-radius:14px;padding:10px 12px}
+.box .ph{color:var(--muted);min-height:38px}
+.box .row{display:flex;align-items:center;gap:8px;margin-top:6px}
+.ctx{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.ctx span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.send{margin-left:auto;width:34px;height:34px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-size:16px}
+
+.status{display:flex;align-items:center;gap:18px;padding:0 16px;font-size:12px;color:var(--muted);background:var(--panel);border-top:1px solid var(--line)}
+.status .r{margin-left:auto;display:flex;gap:18px}
+
+/* home view */
+.home{display:none;overflow:auto;padding:48px 64px}
+.app.homeview .main{display:none}.app.homeview .home{display:block}
+.home h1{font-size:32px;margin-bottom:6px}
+.home .sub{color:var(--muted);font-size:15px;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1100px}
+.proj{background:var(--raised);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.proj .thumb{height:90px;border-radius:calc(var(--radius) - 4px);margin-bottom:14px;background:linear-gradient(135deg,var(--accent-soft),var(--add))}
+.proj b{font-size:15px}.proj p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1100px;margin-top:28px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;font-size:13.5px}
+.q b{display:block;margin-bottom:4px}.q span{color:var(--muted);font-size:12.5px}
+.homecols{display:grid;grid-template-columns:2fr 1fr;gap:24px;max-width:1100px;margin-top:28px}
+.health .row2{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.health .row2:first-of-type{border-top:0}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><div class="logo">✦</div>Local Coder</div>
+    <span class="crumb">nordlicht · <span>⎇ main</span></span>
+    <div class="views"><button class="on" data-v="editor">Editor</button><button data-v="home">Startseite</button></div>
+    <div class="cmd">⌕ Was möchtest du tun? Datei öffnen, Befehl, Frage …<kbd>Strg K</kbd></div>
+    <span class="pill"><span class="dot"></span>KI bereit · flott</span>
+    <button class="iconbtn" id="mode" title="Hell / Dunkel">☾</button>
+  </header>
+
+  <!-- ===== Editor view ===== -->
+  <div class="main">
+    <aside class="side">
+      <h3>Gerade in Arbeit</h3>
+      <div class="file ai"><span class="ico">◆</span>hud.gd<span class="badge"><span class="pulse"></span>KI schreibt</span></div>
+      <div class="file"><span class="ico">◆</span>stats.gd<small>vor 1 Min</small></div>
+      <h3 style="margin-top:18px">Projekt</h3>
+      <div class="file"><span class="ico">▸</span>ai</div>
+      <div class="file"><span class="ico">▸</span>combat</div>
+      <div class="file"><span class="ico">▾</span>player</div>
+      <div class="file ind"><span class="ico">◆</span>player.gd</div>
+      <div class="file ind"><span class="ico">◆</span>stats.gd<small style="color:var(--add-bar)">+14</small></div>
+      <div class="file"><span class="ico">▾</span>ui</div>
+      <div class="file ind ai"><span class="ico">◆</span>hud.gd<span class="badge"><span class="pulse"></span></span></div>
+      <div class="file ind"><span class="ico">◆</span>inventory_ui.gd</div>
+      <div class="file"><span class="ico">▸</span>vehicles</div>
+      <div class="file"><span class="ico">▸</span>world</div>
+      <div class="file"><span class="ico">⚙</span>project.godot</div>
+    </aside>
+
+    <section class="center">
+      <div class="tabs"><div class="tab">stats.gd</div><div class="tab on">✦ hud.gd</div><div class="tab">player.gd</div></div>
+      <div class="editor">
+        <div class="aibar"><span class="pulse"></span><b>Die KI schreibt gerade in hud.gd</b><span class="muted">Zeile 214 · 9 neue Zeilen</span><span class="grow"></span><button class="btn ghost">Mitlesen pausieren</button><button class="btn">Stopp</button></div>
+        <div class="ln"><span class="no">206</span><span class="tx"><span class="k">func</span> <span class="f">_paint_vitals</span>() -&gt; <span class="k">void</span>:</span></div>
+        <div class="ln"><span class="no">207</span><span class="tx">	<span class="k">var</span> st := player.stats</span></div>
+        <div class="ln"><span class="no">208</span><span class="tx">	<span class="k">var</span> x := <span class="n">24.0</span></span></div>
+        <div class="ln del"><span class="no"></span><span class="tx">	<span class="k">var</span> y := size.y - <span class="n">60.0</span></span></div>
+        <div class="ln add"><span class="no">209</span><span class="tx">	<span class="k">var</span> y := size.y - <span class="n">80.0</span>   <span class="c"># Platz für den Hungerbalken</span></span></div>
+        <div class="hunk"><button class="btn">✓ Behalten</button><button class="btn">✕ Verwerfen</button></div>
+        <div class="ln"><span class="no">210</span><span class="tx">	_bar(x, y, st.health / <span class="n">100.0</span>, <span class="f">Color</span>(<span class="n">0.85</span>, <span class="n">0.25</span>, <span class="n">0.25</span>))</span></div>
+        <div class="ln"><span class="no">211</span><span class="tx">	_icon(x - <span class="n">16</span>, y, <span class="s">"heart"</span>)</span></div>
+        <div class="ln add"><span class="no">212</span><span class="tx">	<span class="k">if</span> st.hunger &lt; <span class="n">60.0</span>:</span></div>
+        <div class="ln add"><span class="no">213</span><span class="tx">		_bar(x, y + <span class="n">20</span>, st.hunger / st.MAX_HUNGER, <span class="f">Color</span>(<span class="n">0.95</span>, <span class="n">0.55</span>, <span class="n">0.15</span>))</span></div>
+        <div class="ln add cur"><span class="no">214</span><span class="tx">		_icon(x - <span class="n">16</span>, y + <span class="n">20</span>, <span class="s">"food"</span>)</span></div>
+        <div class="ln"><span class="no">215</span><span class="tx">	_bar(x, y + <span class="n">40</span>, st.stamina / <span class="n">100.0</span>, <span class="f">Color</span>(<span class="n">0.3</span>, <span class="n">0.7</span>, <span class="n">0.95</span>))</span></div>
+        <div class="ln"><span class="no">216</span><span class="tx">	_icon(x - <span class="n">16</span>, y + <span class="n">40</span>, <span class="s">"bolt"</span>)</span></div>
+        <div class="ln"><span class="no">217</span><span class="tx"></span></div>
+        <div class="ln"><span class="no">218</span><span class="tx"><span class="k">func</span> <span class="f">_bar</span>(x: <span class="k">float</span>, y: <span class="k">float</span>, v: <span class="k">float</span>, col: <span class="f">Color</span>) -&gt; <span class="k">void</span>:</span></div>
+        <div class="ln"><span class="no">219</span><span class="tx">	draw_rect(<span class="f">Rect2</span>(x, y, <span class="n">140</span>, <span class="n">8</span>), <span class="f">Color</span>(<span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0.35</span>))</span></div>
+      </div>
+      <div class="bottom">
+        <div class="btabs"><button class="on">Probleme <span class="count">2</span></button><button>Terminal</button><button>Was die KI getan hat</button><button>Git</button></div>
+        <div class="problems">
+          <div class="prob"><span style="color:var(--del-bar)">●</span>Identifier "MAX_HUNGER" not declared in the current scope.<span class="where">ui/hud.gd:213</span><button class="btn fix">KI reparieren lassen</button></div>
+          <div class="prob"><span style="color:var(--n)">●</span>The local variable "y" is shadowing an already-declared variable.<span class="where">player/stats.gd:88</span><button class="btn fix">Erklären</button></div>
+          <div class="prob muted">Godot prüft automatisch nach jeder KI-Änderung · zuletzt vor 4 s</div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="aipanel">
+      <div class="aihead"><div class="avatar">K</div><div class="who"><b>Kodi</b><span>dein lokaler Coding-Partner</span></div>
+        <div class="seg"><button class="on">Machen</button><button>Fragen</button></div></div>
+      <div class="conv">
+        <div class="me">Bau ein Hunger-System ein: Hunger sinkt langsam, beim Sprinten schneller. Bei 0 verliert man Leben. Im HUD ein Balken über der Ausdauer.</div>
+        <div class="bot"><div class="avatar">K</div><div class="bubble">Alles klar! Ich schaue mir zuerst <b>stats.gd</b> und <b>hud.gd</b> an und baue es dann in deinem Stil ein.</div></div>
+        <div class="card"><h4>Plan <span class="muted">3 von 5 · ca. 1 Min übrig</span></h4>
+          <div class="step"><span class="chk done">✓</span>stats.gd und hud.gd gelesen</div>
+          <div class="step"><span class="chk done">✓</span>Hunger in stats.gd eingebaut <span class="plus">+14</span></div>
+          <div class="step"><span class="chk now"></span><b>Hungerbalken im HUD zeichnen</b></div>
+          <div class="step todo"><span class="chk todo"></span>Speichern &amp; Laden ergänzen</div>
+          <div class="step todo"><span class="chk todo"></span>Mit Godot prüfen</div>
+          <div class="bar"><i></i></div>
+        </div>
+        <div class="card"><h4>Änderungen zum Ansehen <span class="muted">2 Dateien</span></h4>
+          <div class="chg">◆ player/stats.gd <span class="plus">+14</span><span class="minus">−1</span><span class="acts"><button class="mini ok">✓</button><button class="mini no">✕</button></span></div>
+          <div class="chg">◆ ui/hud.gd <span class="plus">+4</span><span class="minus">−1</span><span class="acts"><button class="mini ok">✓</button><button class="mini no">✕</button></span></div>
+          <div style="display:flex;gap:6px;margin-top:10px"><button class="btn primary">Alles behalten</button><button class="btn">Alles verwerfen</button><button class="btn ghost" style="margin-left:auto">↶ Zurück zu vorher</button></div>
+        </div>
+        <div class="card"><h4>Darf ich das ausführen?</h4>
+          <div class="cmdcard">godot --headless --path . --quit-after 2</div>
+          <div style="display:flex;gap:6px"><button class="btn primary">Ja, ausführen</button><button class="btn">Lieber nicht</button><label class="muted" style="margin-left:auto;align-self:center">☐ Godot-Prüfungen immer erlauben</label></div>
+        </div>
+      </div>
+      <div class="compose">
+        <div class="chips"><button class="chip">Datei erklären</button><button class="chip">Fehler finden</button><button class="chip">Tests schreiben</button><button class="chip">Aufräumen</button></div>
+        <div class="box"><div class="ph">Schreib Kodi, was du brauchst … (@ für Dateien)</div>
+          <div class="row"><span class="ctx">Mit dabei: <span>hud.gd</span><span>Zeilen 206–219</span></span><button class="send">↑</button></div></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===== Home view ===== -->
+  <div class="home">
+    <h1>Guten Abend.</h1>
+    <div class="sub">Woran arbeiten wir heute? Alles läuft auf deinem PC, nichts geht ins Internet.</div>
+    <div class="grid">
+      <div class="proj"><div class="thumb"></div><b>Nordlicht</b><p>Godot 4 · zuletzt heute, 17:40 · Index aktuell</p></div>
+      <div class="proj"><div class="thumb" style="background:linear-gradient(135deg,var(--del),var(--accent-soft))"></div><b>Mondschein</b><p>Godot 4 · vor 3 Tagen</p></div>
+      <div class="proj"><div class="thumb" style="background:linear-gradient(135deg,var(--add),var(--bg))"></div><b>Pulse</b><p>Web-App · vor 4 Tagen</p></div>
+    </div>
+    <div class="quick">
+      <div class="q"><b>Ordner öffnen</b><span>Ein anderes Projekt laden</span></div>
+      <div class="q"><b>Neues Projekt</b><span>Kodi baut dir ein Grundgerüst</span></div>
+      <div class="q"><b>Weitermachen</b><span>Nordlicht · hud.gd, Zeile 214</span></div>
+      <div class="q"><b>Projekt verstehen</b><span>Kodi erklärt, wie alles zusammenhängt</span></div>
+    </div>
+    <div class="homecols">
+      <div class="card"><h4>Zuletzt mit Kodi</h4>
+        <div class="chg">Hunger-System eingebaut · Nordlicht <span class="muted" style="margin-left:auto">heute</span></div>
+        <div class="chg">Sprung in player.gd · Testprojekt <span class="muted" style="margin-left:auto">heute</span></div>
+        <div class="chg">Inventar-Bug gefunden · Mondschein <span class="muted" style="margin-left:auto">vor 3 Tagen</span></div>
+      </div>
+      <div class="card health"><h4>So geht's deiner KI</h4>
+        <div class="row2"><span>Chat-Modell</span><span><span class="dot" style="display:inline-block"></span> bereit · 16 tok/s</span></div>
+        <div class="row2"><span>Autovervollständigung</span><span>bereit · 40 ms</span></div>
+        <div class="row2"><span>Projekt-Index</span><span>Nordlicht · 1 840 Stücke</span></div>
+        <div class="row2"><span>Speicher frei</span><span>11 GB</span></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="status"><span>✦ Kodi schreibt in hud.gd …</span><span>16 tok/s</span><div class="r"><span>Autovervollständigung an</span><span>GDScript</span><span>Zeile 214, Spalte 9</span></div></footer>
+</div>
+
+<div class="picker">
+  <button class="on" data-d="werkbank">A · Werkbank</button><button data-d="ruhig">B · Ruhig</button><button data-d="freundlich">C · Freundlich</button>
+  <span class="sep"></span><button data-m="light" class="on">☀ Hell</button><button data-m="dark">☾ Dunkel</button>
+</div>
+<script>
+const root=document.documentElement, app=document.getElementById('app');
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{root.dataset.dir=b.dataset.d;document.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x===b))});
+const setMode=m=>{root.dataset.mode=m;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x.dataset.m===m));document.getElementById('mode').textContent=m==='dark'?'☀':'☾'};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+document.getElementById('mode').onclick=()=>setMode(root.dataset.mode==='dark'?'light':'dark');
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{app.classList.toggle('homeview',b.dataset.v==='home');document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b))});
+</script>
+</body>
+</html>

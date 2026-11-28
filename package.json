@@ -1,0 +1,30 @@
+{
+  "name": "local-coder",
+  "version": "0.1.0",
+  "description": "Fully local Cursor-like coding app with local Qwen coder models",
+  "main": "main/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "rebuild": "electron-rebuild -f -w node-pty",
+    "bench": "node scripts/bench.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "diff": "^9.0.0",
+    "monaco-editor": "^0.58.0",
+    "node-pty": "^1.1.0"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.2.1",
+    "electron": "^45.5.0"
+  },
+  "allowScripts": {
+    "node-pty@1.1.0": true,
+    "electron@45.5.0": true
+  },
+  "desktopName": "local-coder.desktop"
+}

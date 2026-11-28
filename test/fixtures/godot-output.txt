@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+SCRIPT ERROR: Parse Error: Cannot assign a value of type "String" as "int".
+          at: GDScript::reload (res://main.gd:5)
+SCRIPT ERROR: Parse Error: Cannot assign a value of type String to variable "x" with specified type int.
+          at: GDScript::reload (res://main.gd:5)
+SCRIPT ERROR: Parse Error: Function "undefined_call()" not found in base self.
+          at: GDScript::reload (res://main.gd:6)
+ERROR: Failed to load script "res://main.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)

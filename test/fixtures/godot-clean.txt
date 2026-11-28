@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Steam: GodotSteam addon not installed, running without Steam
+Places planned: mine mouth x=512, tunnel mouth z=528, 0 dug points without a roof
+Lake: summer pier to the floe, 167 m, floe end (-237.0675, 20.3, 187.0675), shore end (-118.9807, 20.96581, 68.98067)
+Forest: 10499 trees
+Ground cover: 1500 rocks, 538 young firs, 260 logs
+Ground cover: 1125 rocks, 552 young firs, 195 logs
+Village: 1371 bulbs, 29 lamps
+Wilds: 6 cabins, 3 camps, climb yes
+Village built in 2556 ms
+Grauwasser: 31 street trees
+Places: 22 spots, 23 documents, 24 guards
+World built in 24336 ms

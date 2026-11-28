@@ -1,0 +1,12 @@
+FROM /usr/share/ollama/.ollama/models/blobs/sha256-18039ff0770a2583cb94a06caed0f70b33e9e8921149ad8ad5b5a7af33c84c63
+TEMPLATE """{{- range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+PARAMETER stop <|im_start|>
+PARAMETER stop <|im_end|>
+PARAMETER stop <|endoftext|>
+PARAMETER repeat_penalty 1.05
+PARAMETER top_k 20
+PARAMETER top_p 0.8
+PARAMETER temperature 0.2

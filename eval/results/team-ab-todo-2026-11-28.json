@@ -1,0 +1,63 @@
+{
+  "summary": {
+    "date": "2026-11-27T23:02:15.401Z",
+    "model": "local-coder-reap",
+    "rounds": 1,
+    "single": {
+      "runs": 1,
+      "solved": 1,
+      "totalSeconds": 312,
+      "avgSeconds": 312,
+      "tps": 9.17,
+      "avgContext": 2699,
+      "maxContext": 4336
+    },
+    "team": {
+      "runs": 1,
+      "solved": 1,
+      "totalSeconds": 288,
+      "avgSeconds": 288,
+      "tps": 11.53,
+      "avgContext": 1834,
+      "maxContext": 2814
+    }
+  },
+  "results": [
+    {
+      "task": "todo",
+      "mode": "single",
+      "ok": true,
+      "check": {
+        "behaviour": true,
+        "test": true,
+        "testsPass": true
+      },
+      "seconds": 312,
+      "modelCalls": 18,
+      "tokens": 2133,
+      "tps": 9.17,
+      "avgContext": 2699,
+      "maxContext": 4336,
+      "summary": "## Summary\n\nI've successfully implemented the requested features:\n\n1. **Added `done(index)` method to TodoList** in `todo.py`:\n   - Marks a todo item as done by setting its \"done\" flag to True\n   - Ra",
+      "round": 0
+    },
+    {
+      "task": "todo",
+      "mode": "team",
+      "ok": true,
+      "check": {
+        "behaviour": true,
+        "test": true,
+        "testsPass": true
+      },
+      "seconds": 288,
+      "modelCalls": 22,
+      "tokens": 2467,
+      "tps": 11.53,
+      "avgContext": 1834,
+      "maxContext": 2814,
+      "summary": "Done in 5 steps:\n1. I've successfully completed step 1 of 5: 1. Added a `done(index)` method to the `TodoList` class in `todo.py` that marks the item at the given index as done and raises `IndexError`",
+      "round": 0
+    }
+  ]
+}

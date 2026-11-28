@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Local Coder
+GenericName=Local AI Code Editor
+Comment=Fully local Cursor-like coding app (Ollama / llama.cpp)
+Keywords=code;editor;ai;ide;cursor;ollama;local;coder;
+Exec=/opt/local-coder/local-coder.sh %F
+TryExec=/opt/local-coder/local-coder.sh
+Icon=local-coder
+Terminal=false
+StartupNotify=true
+StartupWMClass=local-coder
+Categories=Development;IDE;TextEditor;
+MimeType=inode/directory;
+Actions=new-window;
+
+[Desktop Action new-window]
+Name=Open a folder ...
+Exec=/opt/local-coder/local-coder.sh

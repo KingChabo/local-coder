@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-eval' 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file: data:; worker-src 'self' file: blob: data:; connect-src 'self' file: data:;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Coder</title>
+<script>
+// Apply the cached theme before first paint (no flash of the wrong theme).
+(function () {
+  var pref = 'system';
+  try { pref = JSON.parse(localStorage.getItem('lc.theme')) || 'system'; } catch (e) { }
+  var dark = pref === 'dark' || (pref === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-mode', dark ? 'dark' : 'light');
+  document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+})();
+</script>
+<link rel="stylesheet" href="../node_modules/@xterm/xterm/css/xterm.css">
+<link rel="stylesheet" data-name="vs/editor/editor.main" href="../node_modules/monaco-editor/min/vs/editor/editor.main.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="logo">✦</span><span class="brand-name">Local Coder</span></div>
+    <button class="crumb" id="crumb" title="Switch project"></button>
+    <div class="views" id="views"><button class="on" data-v="editor">Editor</button><button data-v="live" id="view-live" title="Watch the AI write code, line by line">Live</button><button data-v="home">Home</button></div>
+    <button class="cmdbar" id="cmdbar" title="Command bar (Ctrl+K)"></button>
+    <button class="pill" id="ai-pill" title="Status of your local AI"></button>
+    <button class="iconbtn" id="btn-theme" title="Switch light / dark"></button>
+    <button class="iconbtn" id="btn-settings" title="Settings"></button>
+  </header>
+  <div id="workspace">
+    <aside id="sidebar">
+      <div class="side-tabs" id="side-tabs">
+        <button class="stab active" data-view="explorer">Files</button>
+        <button class="stab" data-view="search">Search</button>
+        <button class="stab" data-view="git">Git<span class="ab-badge" id="git-badge" hidden></span></button>
+        <span class="grow"></span>
+        <div class="side-actions" id="side-actions"></div>
+      </div>
+      <div class="side-view" id="side-explorer"><div id="progress" hidden></div><div id="tree"></div></div>
+      <div class="side-view" id="side-search" hidden></div>
+      <div class="side-view" id="side-git" hidden></div>
+    </aside>
+    <div class="splitter v" id="sp-side"></div>
+    <main id="center">
+      <div id="tabs"></div>
+      <div id="editor-area">
+        <div id="ai-bar" hidden></div>
+        <div id="editor-wrap">
+          <div id="editor"></div>
+          <div id="diff-editor" hidden></div>
+          <div id="welcome"></div>
+        </div>
+      </div>
+      <div class="splitter h" id="sp-bottom"></div>
+      <section id="bottom">
+        <div class="bottom-tabs">
+          <button class="btab active" data-panel="problems" id="btab-problems">Problems<span class="count" id="prob-count" hidden></span></button>
+          <button class="btab" data-panel="terminal">Terminal</button>
+          <button class="btab" data-panel="activity">What the AI did</button>
+          <button class="btab" data-panel="git">Git</button>
+          <span class="grow"></span>
+          <div id="bottom-actions"></div>
+        </div>
+        <div class="bpanel" id="panel-problems"></div>
+        <div class="bpanel" id="panel-terminal" hidden><div id="term-list"></div><div id="term-host"></div></div>
+        <div class="bpanel" id="panel-activity" hidden></div>
+        <div class="bpanel" id="panel-git" hidden></div>
+      </section>
+    </main>
+    <main id="live" hidden></main>
+    <div class="splitter v" id="sp-chat"></div>
+    <aside id="chat"></aside>
+  </div>
+  <div id="home" hidden></div>
+  <footer id="statusbar"></footer>
+</div>
+<div id="overlays"></div>
+<div id="toasts"></div>
+
+<script src="linediff.js"></script>
+<script src="mock-api.js"></script>
+<script src="util.js"></script>
+<script src="theme.js"></script>
+<script src="../node_modules/@xterm/xterm/lib/xterm.js"></script>
+<script src="../node_modules/@xterm/addon-fit/lib/addon-fit.js"></script>
+<script src="../node_modules/monaco-editor/min/vs/loader.js"></script>
+<script src="editor.js"></script>
+<script src="explorer.js"></script>
+<script src="chat.js"></script>
+<script src="panels.js"></script>
+<script src="problems.js"></script>
+<script src="run.js"></script>
+<script src="live.js"></script>
+<script src="palette.js"></script>
+<script src="home.js"></script>
+<script src="settings.js"></script>
+<script src="setup.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
